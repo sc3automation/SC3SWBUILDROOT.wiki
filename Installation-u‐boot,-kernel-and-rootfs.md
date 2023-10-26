@@ -66,3 +66,4 @@ shutdown now
 Change position of rotary switches in order to boot from eMMC:
 ![image](https://github.com/sc3automation/SC3SWBUILDROOT/assets/43801547/8d3d9ec3-3a32-45b2-a394-fe35b792846b)
 
+Once Linux boots from the eMMC chip, the default login is "root" and password is "admin"
