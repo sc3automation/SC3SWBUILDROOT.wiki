@@ -36,6 +36,32 @@ sync
 shutdown now
 ```
 
+# Format MMC from u-boot
+```
+Select the partition:
+
+Apalis TK1 # mmc dev 0 0
+switch to partitions #0, OK
+mmc0(part 0) is current device
+
+Find out how many blocks that one actualy has by trying to read a block from an exceptionaly big address:
+
+Apalis TK1 # mmc read ${loadaddr} 0x7fffffff 1
+
+MMC read: dev # 0, block # 2147483647, count 1 ... MMC: block number 0x80000000 exceeds max(0xe90000)
+0 blocks read: ERROR
+
+Erase all blocks thereof:
+
+Apalis TK1 # mmc read ${loadaddr} 0x7fffffff 1
+
+MMC read: dev # 0, block # 2147483647, count 1 ... MMC: block number 0x80000000 exceeds max(0xe90000)
+0 blocks read: ERROR
+Apalis TK1 # mmc erase 0 0xe90000
+
+MMC erase: dev # 0, block # 0, count 15269888 ... 15269888 blocks erased: OK
+```
+
 # Installation u-boot, linux and filesystem
 **Note**: transfer the following files in advance:
 - MLO
